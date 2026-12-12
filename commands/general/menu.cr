@@ -50,7 +50,7 @@ module Bot
         name = ctx.config.bot_name if name.empty?
         context = Bot.join(context, Crwa::Cards.channel_context(jid, name))
       end
-      path = ctx.store.get("menu_image") || ctx.config.menu_image
+      path = ctx.store.get("menu_image") || [ctx.config.menu_image, "assets/menu2.jpg"].sample
       image = File.exists?(path) ? path : nil
 
       begin
