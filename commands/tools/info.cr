@@ -4,7 +4,7 @@ module Bot
       register("info", "Bot name, prefix, mode, uptime and versions") do |ctx|
         lines = [
           ctx.config.bot_name,
-          "prefix   #{ctx.prefix}",
+          "prefix   #{ctx.store.get("prefix") || "! ."}",
           "mode     #{ctx.mode}",
           "uptime   #{Crwa::CR.human_duration(ctx.client.uptime)}",
           "commands #{REGISTRY.size}",

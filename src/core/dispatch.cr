@@ -1,9 +1,14 @@
 module Bot
+
+  def self.prefix_for(text : String) : String
+    text.starts_with?('.') ? "." : "!"
+  end
+
   module Commands
     COOLDOWN = Crwa::CR.cooldown(2.seconds)
 
     def self.handle(client : Crwa::Client, store : Store, config : Config, msg : Crwa::Message)
-      prefix = store.get("prefix") || config.prefix
+      prefix = store.get("prefix") || Bot.prefix_for(msg.button || msg.text)
       return if owner_tools(client, store, config, msg, prefix)
       parsed = Crwa::CR.parse_command(msg.button || msg.text, prefix)
       return unless parsed

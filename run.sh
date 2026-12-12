@@ -9,9 +9,18 @@ say() { echo "[$BOT_NAME] $*"; }
 
 here="$(pwd -P)"
 home="$(cd "${HOME:-/nonexistent}" 2>/dev/null && pwd -P || true)"
-if { [ "$here" = "$home" ] || [ "$here" = /home/container ]; } && [ -f shard.yml ] && [ -f src/main.cr ]; then
+if [ -z "${SKIP_FOLDER:-}" ] && { [ "$here" = "$home" ] || [ "$here" = /home/container ]; } && [ -f shard.yml ] && [ -f src/main.cr ]; then
   SLUG="$(printf '%s' "$BOT_NAME" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-*//;s/-*$//')"
   SLUG="${SLUG:-marin-kitagawa}"
+  say "We haven't detected a bot folder. Do you want to create one automatically?"
+  echo "1) yes"
+  echo "2) no"
+  answer=""
+  read -r -t 30 -p "> " answer || true
+  case "$answer" in
+    1|y|yes) ;;
+    *) exec env SKIP_FOLDER=1 bash run.sh "$@" ;;
+  esac
   case "$SLUG" in
     src|commands|db|assets|session|lib|tmp) SLUG="$SLUG-bot" ;;
   esac

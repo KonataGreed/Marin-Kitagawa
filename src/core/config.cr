@@ -5,7 +5,6 @@ module Bot
     include JSON::Serializable
 
     property bot_name : String = "Marin Kitagawa"
-    property prefix : String = "cr!"
     property mode : String = "public"
     property owners : Array(String) = [] of String
     property channel_jid : String = ""

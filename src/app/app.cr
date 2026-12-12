@@ -238,7 +238,7 @@ module Bot
     end
 
     private def prefix : String
-      @store.get("prefix") || @config.prefix
+      @store.get("prefix") || "!"
     end
   end
 end

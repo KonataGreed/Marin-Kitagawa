@@ -24,7 +24,7 @@ module Bot
       kind = msg.media.try(&.kind.to_s) || kind
       body = "<#{kind}> #{body}".strip unless kind == "text"
       body = Crwa::CR.truncate(body, 120)
-      body = Log.cyan(body) if msg.text.starts_with?(prefix)
+      body = Log.cyan(body) if msg.text.starts_with?(@store.get("prefix") || Bot.prefix_for(msg.text))
       mark = old ? Log.gray(" (old, ignored)") : ""
 
       Log.line "#{Log.stamp} #{where} #{Log.yellow(who(client, msg))}: #{body}#{mark}"

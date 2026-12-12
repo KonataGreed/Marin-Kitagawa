@@ -15,7 +15,7 @@ module Bot
 
       sections = [] of Crwa::ListSection
       text = String.build do |io|
-        io << ctx.config.bot_name << "\nPrefix: " << pre << "\n"
+        io << ctx.config.bot_name << "\nPrefix: " << (ctx.store.get("prefix") || "! .") << "\n"
         if found
           category, list = found
           io << "\n" << category << "\n"
