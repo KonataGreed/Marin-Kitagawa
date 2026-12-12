@@ -1,0 +1,6 @@
+session/
+db/*.db*
+tmp/
+lib/
+crbot
+backup/

@@ -1,0 +1,15 @@
+name: marin-kitagawa
+version: 0.1.0
+
+targets:
+  crbot:
+    main: src/main.cr
+
+crystal: ">= 1.0.0"
+
+dependencies:
+  crwa:
+    github: KonataGreed/crwa
+    version: ~> 2.0.1
+  sqlite3:
+    github: crystal-lang/crystal-sqlite3

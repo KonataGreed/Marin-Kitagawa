@@ -1,0 +1,13 @@
+{
+  "bot_name": "Marin Kitagawa",
+  "prefix": "cr!",
+  "mode": "public",
+  "owners": [],
+  "channel_jid": "",
+  "channel_name": "",
+  "reject_calls": false,
+  "screenshot_url": "https://image.thum.io/get/width/1280/crop/800/noanimate/",
+  "menu_image": "assets/menu.jpg",
+  "session": "session/session.json",
+  "db": "db/bot.db"
+}
